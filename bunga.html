@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Untuk Kamu</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: radial-gradient(circle, #2d1b4e, #1a0b2e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 10;
+            max-width: 80%;
+        }
+
+        h1 { margin-bottom: 20px; color: #ffb7c5; }
+        p { font-size: 1.2rem; line-height: 1.6; }
+
+        /* Animasi Kelopak Bunga */
+        .petal {
+            position: absolute;
+            top: -10%;
+            font-size: 20px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Hi Sayang... ✨</h1>
+        <p id="gombalan">Kamu tahu nggak, kenapa aku suka bunga?</p>
+        <button onclick="tampilkanGombalan()" style="padding: 10px 20px; border-radius: 20px; border: none; background: #ff69b4; color: white; cursor: pointer;">Klik di sini</button>
+    </div>
+
+    <script>
+        function tampilkanGombalan() {
+            document.getElementById('gombalan').innerHTML = "Karena setiap kali aku melihat bunga, aku selalu teringat cantiknya senyum kamu yang bikin dunia aku jadi lebih indah.";
+            mulaiHujanBunga();
+        }
+
+        function mulaiHujanBunga() {
+            for (let i = 0; i < 30; i++) {
+                let petal = document.createElement('div');
+                petal.innerHTML = '🌸';
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(petal);
+                setTimeout(() => petal.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html>
